@@ -48,7 +48,7 @@ class ServiceOfferingServiceTest {
         ServiceOffering savedEntity = ServiceOffering.builder().id(1L).business(business).name("Corte de cabello").build();
 
         ServiceOfferingResponse expectedResponse = new ServiceOfferingResponse(
-                1L, 1L, "Corte de cabello", 30, new BigDecimal("150.00"));   // 👈 esta línea es la que faltaba
+                1L, 1L, "Corte de cabello", 30, new BigDecimal("150.00"));
 
         when(businessRepository.findById(1L)).thenReturn(Optional.of(business));
         when(serviceOfferingMapper.mapToEntity(request, business)).thenReturn(entity);

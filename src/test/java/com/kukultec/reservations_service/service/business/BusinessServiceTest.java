@@ -12,8 +12,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -60,7 +62,7 @@ class BusinessServiceTest {
         BusinessResponse result = businessService.saveBusiness(request);
 
         // then
-        assertThat(result).isNotNull();
+
         assertThat(result).isEqualTo(expectedResponse);
         verify(businessRepository).save(entity);
     }
@@ -91,6 +93,35 @@ class BusinessServiceTest {
         // then
         assertThat(result).containsExactly(response1, response2);
         verify(businessRepository).findAll();
+    }
+
+    @Test
+    void getById_shouldReturnResponse_whenBusinessExists (){
+
+        Long idBusiness = 1L;
+
+        Business businessEntity = Business.builder()
+                .id(1L)
+                .name("Barberia El Corte")
+                .address("privada")
+                .telephone("12345")
+                .active(true).build();
+
+        BusinessResponse businessResponse = new BusinessResponse(
+                1L, "Barberia El Corte", "privada", "12345", true
+        );
+
+        when(businessRepository.findById(idBusiness)).thenReturn(Optional.of(businessEntity));
+        when(businessMapper.mapToResponse(businessEntity)).thenReturn(businessResponse);
+
+        BusinessResponse response = businessService.getById(idBusiness);
+
+
+        assertThat(response).isEqualTo(businessResponse);
+        assertEquals(businessResponse, response);
+
+        verify(businessRepository).findById(idBusiness);
+
     }
 
 
