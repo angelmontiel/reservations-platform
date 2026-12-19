@@ -1,14 +1,24 @@
-name: CI
+name: CI - reservations-service
 
 on:
   push:
     branches: [ main, dev ]
+    paths:
+      - 'reservations-service/**'
+      - '.github/workflows/reservations-service-ci.yml'
   pull_request:
     branches: [ main, dev ]
+    paths:
+      - 'reservations-service/**'
+      - '.github/workflows/reservations-service-ci.yml'
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: reservations-service
 
     services:
       postgres:
